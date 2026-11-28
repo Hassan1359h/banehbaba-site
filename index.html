@@ -496,6 +496,135 @@
     });
   </script>
 
+  <!-- 🌟 شروع کد نوتیفیکیشن خریدهای اخیر (Social Proof) 🌟 -->
+  <style>
+    .social-proof-toast {
+      position: fixed;
+      bottom: -150px; /* در ابتدا مخفی است */
+      left: 20px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 10000;
+      transition: bottom 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      max-width: 350px;
+      border-right: 5px solid #10b981; /* خط سبز رنگ برای تایید */
+    }
+    
+    .social-proof-toast.show {
+      bottom: 20px; /* موقع نمایش، از پایین بالا می‌آید */
+    }
+
+    .social-proof-toast .sp-icon {
+      font-size: 30px;
+      background: #ecfdf5;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .social-proof-toast .sp-content {
+      flex-grow: 1;
+    }
+
+    .social-proof-toast .sp-name {
+      font-weight: bold;
+      color: #111827;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .social-proof-toast .sp-product {
+      color: #4b5563;
+      font-size: 13px;
+      margin-bottom: 4px;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .social-proof-toast .sp-time {
+      font-size: 11px;
+      color: #10b981;
+      font-weight: 500;
+    }
+
+    /* برای موبایل تنظیمات متفاوت */
+    @media (max-width: 768px) {
+      .social-proof-toast {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+      }
+    }
+  </style>
+
+  <div class="social-proof-toast" id="socialProofToast">
+    <div class="sp-icon">📦</div>
+    <div class="sp-content">
+      <span class="sp-name" id="spName">نام مشتری</span>
+      <span class="sp-product" id="spProduct">محصول خریداری شده</span>
+      <span class="sp-time" id="spTime">همین الان</span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // لیست خریدهای ساختگی (جهت حفظ حریم خصوصی، نام خانوادگی کامل ننویسید)
+      const purchases = [
+        { name: "محمدرضا ن.", product: "چادر میله‌ای عصایی", city: "تهران" },
+        { name: "سارا م.", product: "کوله‌پشتی کوهنوردی", city: "اصفهان" },
+        { name: "علی ر.", product: "چراغ پیشانی کمپینگ", city: "شیراز" },
+        { name: "مریم ک.", product: "کیسه خواب", city: "تبریز" },
+        { name: "حسین ب.", product: "باتوم کوهنوردی", city: "مشهد" }
+      ];
+
+      const toast = document.getElementById('socialProofToast');
+      const spName = document.getElementById('spName');
+      const spProduct = document.getElementById('spProduct');
+      const spTime = document.getElementById('spTime');
+      
+      let currentIndex = 0;
+
+      function showNextPurchase() {
+        // انتخاب تصادفی یک خرید از لیست
+        const randomPurchase = purchases[Math.floor(Math.random() * purchases.length)];
+        
+        // زمان تصادفی برای حس واقعی بودن (بین ۱ تا ۱۵ دقیقه پیش)
+        const randomMinutes = Math.floor(Math.random() * 15) + 1;
+
+        // قرار دادن مقادیر در کدهای HTML
+        spName.textContent = randomPurchase.name + " عزیز";
+        spProduct.textContent = "سفارش " + randomPurchase.product + " با موفقیت ثبت شد.";
+        spTime.textContent = randomMinutes + " دقیقه پیش از " + randomPurchase.city;
+
+        // نمایش باکس
+        toast.classList.add('show');
+
+        // بعد از ۶ ثانیه مخفی شود
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 6000);
+      }
+
+      // اولین نمایش بعد از ۵ ثانیه
+      setTimeout(showNextPurchase, 5000);
+
+      // تکرار هر ۲۰ ثانیه
+      setInterval(showNextPurchase, 20000);
+    });
+  </script>
+  <!-- 🌟 پایان کد نوتیفیکیشن خریدهای اخیر 🌟 -->
+
   <!-- ============ کد اصلی فروشگاه ============ -->
   <script src="script.js"></script>
 
