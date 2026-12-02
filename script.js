@@ -58,25 +58,39 @@ function displayTodayDate() {
 }
 
 async function loadProductsFromAPI() {
+
+async function loadProductsFromAPI() {
   try {
     const r = await fetch(API_URL + '/products');
-    if (!r.ok) throw new Error('خطا در دریافت محصولات');
+
+    if (!r.ok) {
+      throw new Error('HTTP ' + r.status);
+    }
 
     const d = await r.json();
 
-    if (d.success) {
-      products = d.products || [];
-      return true;
+    if (!d.success) {
+      throw new Error('پاسخ API موفق نیست');
     }
 
-    return false;
+    if (!Array.isArray(d.products)) {
+      throw new Error('لیست محصولات معتبر نیست');
+    }
+
+    products = d.products;
+
+    if (products.length === 0) {
+      throw new Error('API هیچ محصولی برنگرداند');
+    }
+
+    return true;
+
   } catch (e) {
-    console.error(e);
-    showToast('خطا در بارگذاری محصولات', 'error');
+    console.error('BANEHBABA API ERROR:', e);
+    showToast('خطای API: ' + e.message, 'error');
     return false;
   }
 }
-
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
