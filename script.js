@@ -58,48 +58,54 @@ function displayTodayDate() {
 }
 
 async function loadProductsFromAPI() {
+  const controller = new AbortController();
 
-async function loadProductsFromAPI() {
+  // فرصت کافی برای بیدار شدن سرور رایگان Render
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 120000);
+
   try {
-    const r = await fetch(API_URL + '/products');
+    const response = await fetch(API_URL + '/products', {
+      method: 'GET',
+      cache: 'no-store',
+      signal: controller.signal
+    });
 
-    if (!r.ok) {
-      throw new Error('HTTP ' + r.status);
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
     }
 
-    const d = await r.json();
+    const data = await response.json();
 
-    if (!d.success) {
-      throw new Error('پاسخ API موفق نیست');
+    if (!data.success || !Array.isArray(data.products)) {
+      throw new Error('پاسخ محصولات معتبر نیست');
     }
 
-    if (!Array.isArray(d.products)) {
-      throw new Error('لیست محصولات معتبر نیست');
-    }
-
-    products = d.products;
+    products = data.products;
 
     if (products.length === 0) {
-      throw new Error('API هیچ محصولی برنگرداند');
+      throw new Error('محصولی دریافت نشد');
     }
 
     return true;
 
-  } catch (e) {
-    console.error('BANEHBABA API ERROR:', e);
-    showToast('خطای API: ' + e.message, 'error');
+  } catch (error) {
+    console.error('BANEHBABA API ERROR:', error);
+
+    if (error.name === 'AbortError') {
+      showToast('دریافت محصولات بیش از ۲ دقیقه طول کشید', 'error');
+    } else {
+      showToast('خطا در دریافت محصولات: ' + error.message, 'error');
+    }
+
     return false;
+
+  } finally {
+    clearTimeout(timeout);
   }
 }
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, ch => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[ch]));
-}
+  
 
 function renderProducts(filterCategory = null, subName = null) {
   const grid = document.getElementById('productsGrid');
