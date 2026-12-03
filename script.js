@@ -1,5 +1,5 @@
-const API_URL = 'https://banehbaba-backend.vercel.app/api';
 
+const API_URL = 'https://banehbaba-api.onrender.com/api';
 let products = [];
 let cart = JSON.parse(localStorage.getItem('banehbaba_cart') || '[]');
 
