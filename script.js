@@ -330,11 +330,8 @@ function scrollToProducts() {
   document.getElementById('productsSection')
     ?.scrollIntoView({ behavior: 'smooth' });
 }
-
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadProductsFromAPI();
-
-  renderProducts();
+document.addEventListener('DOMContentLoaded', () => {
+  // راه‌اندازی فوری اجزای صفحه
   updateCartBadge();
   displayTodayDate();
   initMobileMenu();
@@ -377,4 +374,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
   }
+
+  // دریافت و نمایش محصولات مستقل از راه‌اندازی صفحه
+  loadProductsFromAPI().then(success => {
+    if (success) {
+      renderProducts();
+    }
+  });
 });
