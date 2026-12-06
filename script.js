@@ -1,6 +1,19 @@
 
 const API_URL = 'https://nodejs-a128e2610a.chbkn.dev/api';
 let products = [];
+// تبدیل کاراکترهای HTML برای جلوگیری از خطای نمایش محصولات
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, function (char) {
+    const entities = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    };
+    return entities[char];
+  });
+}
 let cart = JSON.parse(localStorage.getItem('banehbaba_cart') || '[]');
 
 const categoryInfo = {
